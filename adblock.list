@@ -1,6 +1,6 @@
 # NAME: Apple-Ads-Block (Quantumult X)
 # DESC: 苹果手机去广告/反追踪规则（覆盖 Apple/Google/Meta/X/TikTok-抖音/微信-腾讯/百度/阿里 + 通用广告与追踪 SDK），支持订阅自动更新。
-# COUNT: 17336 (HOST-SUFFIX 17193 / HOST-KEYWORD 143)
+# COUNT: 17345 (HOST-SUFFIX 17202 / HOST-KEYWORD 143)
 # ALLOW: 功能豁免 53 个域名（见 allowlist.txt），这些域名不会出现在本清单里
 # UPDATE: 由 build.py 生成，建议配合 Quantumult X update-interval 或 GitHub Actions 定时重建
 
@@ -1350,6 +1350,7 @@ HOST-SUFFIX,ads.ttv.com.tw,REJECT
 HOST-SUFFIX,ads.unister-gmbh.de,REJECT
 HOST-SUFFIX,ads.unity3d.com,REJECT
 HOST-SUFFIX,ads.vcnc.co.kr,REJECT
+HOST-SUFFIX,ads.vidoomy.com,REJECT
 HOST-SUFFIX,ads.vipbaihe.com,REJECT
 HOST-SUFFIX,ads.wafour.com,REJECT
 HOST-SUFFIX,ads.wepiao.com,REJECT
@@ -5445,6 +5446,7 @@ HOST-SUFFIX,faayojxf.com,REJECT
 HOST-SUFFIX,fabolele.com,REJECT
 HOST-SUFFIX,fabric.io,REJECT
 HOST-SUFFIX,fabrtgzehf.com,REJECT
+HOST-SUFFIX,fabysuhilisegy.com,REJECT
 HOST-SUFFIX,facebookicon.net,REJECT
 HOST-SUFFIX,fadeatrighlet.com,REJECT
 HOST-SUFFIX,fadsabs.com,REJECT
@@ -5554,6 +5556,7 @@ HOST-SUFFIX,fengwanwl.com,REJECT
 HOST-SUFFIX,fengxiangstore.com,REJECT
 HOST-SUFFIX,fenrir-resolver.aprod.scopely.io,REJECT
 HOST-SUFFIX,feozcthyfbdc.com,REJECT
+HOST-SUFFIX,fernthunder.com,REJECT
 HOST-SUFFIX,ferreddo.com,REJECT
 HOST-SUFFIX,fesrsxtmkjgms.com,REJECT
 HOST-SUFFIX,festivehorse.com,REJECT
@@ -5624,6 +5627,7 @@ HOST-SUFFIX,finance-reporting.org,REJECT
 HOST-SUFFIX,financenews.pw,REJECT
 HOST-SUFFIX,find-my-great-life.com,REJECT
 HOST-SUFFIX,findepended.com,REJECT
+HOST-SUFFIX,findyourcouplehere.com,REJECT
 HOST-SUFFIX,finebucket.info,REJECT
 HOST-SUFFIX,finema-net.cdn.ampproject.org,REJECT
 HOST-SUFFIX,fingerprint-veri.info,REJECT
@@ -5979,6 +5983,7 @@ HOST-SUFFIX,ga87z2o.com,REJECT
 HOST-SUFFIX,gadgetresearch.net,REJECT
 HOST-SUFFIX,gaftaums.com,REJECT
 HOST-SUFFIX,gaipipty.com,REJECT
+HOST-SUFFIX,gajukogyxywahu.com,REJECT
 HOST-SUFFIX,gakseeft.com,REJECT
 HOST-SUFFIX,galaxyleaders.com,REJECT
 HOST-SUFFIX,galeriaseroticas.xpg.com.br,REJECT
@@ -6416,6 +6421,7 @@ HOST-SUFFIX,gugemfslzh.com,REJECT
 HOST-SUFFIX,gugeys.com,REJECT
 HOST-SUFFIX,guhpyglt.com,REJECT
 HOST-SUFFIX,guid.tpns.tencent.com,REJECT
+HOST-SUFFIX,gujratiniduli.rest,REJECT
 HOST-SUFFIX,guknpywmxk.com,REJECT
 HOST-SUFFIX,gulf-industrial.com,REJECT
 HOST-SUFFIX,gumdeqjzclc.com,REJECT
@@ -6780,6 +6786,7 @@ HOST-SUFFIX,horyzon-media.com,REJECT
 HOST-SUFFIX,hosoojat.net,REJECT
 HOST-SUFFIX,host-host-ads.com,REJECT
 HOST-SUFFIX,host57k.cfd,REJECT
+HOST-SUFFIX,hosthentai.xyz,REJECT
 HOST-SUFFIX,hosticanaffiliate.com,REJECT
 HOST-SUFFIX,hosting-controlid1.tk,REJECT
 HOST-SUFFIX,hosting-controlnext.tk,REJECT
@@ -12897,6 +12904,7 @@ HOST-SUFFIX,sitionne.pro,REJECT
 HOST-SUFFIX,sitizy.network,REJECT
 HOST-SUFFIX,sittiad.com,REJECT
 HOST-SUFFIX,sivqblzejhx.com,REJECT
+HOST-SUFFIX,sivycafybemude.com,REJECT
 HOST-SUFFIX,siwtbongdxve.com,REJECT
 HOST-SUFFIX,sixautch.com,REJECT
 HOST-SUFFIX,siym.x1g4z6.cn,REJECT
@@ -13720,6 +13728,7 @@ HOST-SUFFIX,thewheelof.com,REJECT
 HOST-SUFFIX,thewinesteward.com,REJECT
 HOST-SUFFIX,thingswontend.com,REJECT
 HOST-SUFFIX,thinknear-hosted.thinknearhub.com,REJECT
+HOST-SUFFIX,thirstacock.com,REJECT
 HOST-SUFFIX,thisisacoolthing.com,REJECT
 HOST-SUFFIX,thisisanothercoolthing.com,REJECT
 HOST-SUFFIX,thismetric.com,REJECT
