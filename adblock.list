@@ -1,6 +1,6 @@
 # NAME: Apple-Ads-Block (Quantumult X)
 # DESC: 苹果手机去广告/反追踪规则（覆盖 Apple/Google/Meta/X/TikTok-抖音/微信-腾讯/百度/阿里 + 通用广告与追踪 SDK），支持订阅自动更新。
-# COUNT: 17301 (HOST-SUFFIX 17158 / HOST-KEYWORD 143)
+# COUNT: 17304 (HOST-SUFFIX 17161 / HOST-KEYWORD 143)
 # ALLOW: 功能豁免 53 个域名（见 allowlist.txt），这些域名不会出现在本清单里
 # UPDATE: 由 build.py 生成，建议配合 Quantumult X update-interval 或 GitHub Actions 定时重建
 
@@ -725,6 +725,7 @@ HOST-SUFFIX,7mnpeh.com1.z0.glb.clouddn.com,REJECT
 HOST-SUFFIX,7o2o.com,REJECT
 HOST-SUFFIX,7t15ny0f4f.top,REJECT
 HOST-SUFFIX,7u8a8i88.com,REJECT
+HOST-SUFFIX,7ut9n4f4ugecpyk1.rest,REJECT
 HOST-SUFFIX,7vws1j1j.com,REJECT
 HOST-SUFFIX,7vyou.oss-cn-shenzhen.aliyuncs.com,REJECT
 HOST-SUFFIX,7wtic7ru.com,REJECT
@@ -11868,6 +11869,7 @@ HOST-SUFFIX,qzgbhuelut.com,REJECT
 HOST-SUFFIX,qziqnfwzk.com,REJECT
 HOST-SUFFIX,qzismxssqf.com,REJECT
 HOST-SUFFIX,qzljxgufyvmupa.com,REJECT
+HOST-SUFFIX,qzozgfo9qk12z7e.cfd,REJECT
 HOST-SUFFIX,qzpb.qq.com,REJECT
 HOST-SUFFIX,qzsccm.com,REJECT
 HOST-SUFFIX,qzvgrwayranpn.com,REJECT
@@ -12295,6 +12297,7 @@ HOST-SUFFIX,rue1mi4.bid,REJECT
 HOST-SUFFIX,rueaukrim.club,REJECT
 HOST-SUFFIX,ruebmqxqlqwqq.com,REJECT
 HOST-SUFFIX,rugncn.ifeng.com,REJECT
+HOST-SUFFIX,rugosaaidman.click,REJECT
 HOST-SUFFIX,ruikeja-mobileoffice.oss-cn-hangzhou.aliyuncs.com,REJECT
 HOST-SUFFIX,ruiyangcn.com,REJECT
 HOST-SUFFIX,rukwbbwcil.com,REJECT
