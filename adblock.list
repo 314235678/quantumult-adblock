@@ -1,6 +1,6 @@
 # NAME: Apple-Ads-Block (Quantumult X)
 # DESC: 苹果手机去广告/反追踪规则（覆盖 Apple/Google/Meta/X/TikTok-抖音/微信-腾讯/百度/阿里 + 通用广告与追踪 SDK），支持订阅自动更新。
-# COUNT: 17306 (HOST-SUFFIX 17163 / HOST-KEYWORD 143)
+# COUNT: 17307 (HOST-SUFFIX 17164 / HOST-KEYWORD 143)
 # ALLOW: 功能豁免 53 个域名（见 allowlist.txt），这些域名不会出现在本清单里
 # UPDATE: 由 build.py 生成，建议配合 Quantumult X update-interval 或 GitHub Actions 定时重建
 
@@ -9638,6 +9638,7 @@ HOST-SUFFIX,mouuhrprxixwrw.com,REJECT
 HOST-SUFFIX,move2.co,REJECT
 HOST-SUFFIX,moveadrenaline.com,REJECT
 HOST-SUFFIX,movie4all.co,REJECT
+HOST-SUFFIX,mowell.tech,REJECT
 HOST-SUFFIX,mowithlerendu.pro,REJECT
 HOST-SUFFIX,moxtra.actonservice.olormagazine.com,REJECT
 HOST-SUFFIX,mozbar.moz.com,REJECT
