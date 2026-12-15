@@ -1,6 +1,6 @@
 # NAME: Apple-Ads-Block (Quantumult X)
 # DESC: 苹果手机去广告/反追踪规则（覆盖 Apple/Google/Meta/X/TikTok-抖音/微信-腾讯/百度/阿里 + 通用广告与追踪 SDK），支持订阅自动更新。
-# COUNT: 17307 (HOST-SUFFIX 17164 / HOST-KEYWORD 143)
+# COUNT: 17313 (HOST-SUFFIX 17170 / HOST-KEYWORD 143)
 # ALLOW: 功能豁免 53 个域名（见 allowlist.txt），这些域名不会出现在本清单里
 # UPDATE: 由 build.py 生成，建议配合 Quantumult X update-interval 或 GitHub Actions 定时重建
 
@@ -2106,6 +2106,7 @@ HOST-SUFFIX,arcadebe.com,REJECT
 HOST-SUFFIX,arcartall.club,REJECT
 HOST-SUFFIX,arcaukalb.site,REJECT
 HOST-SUFFIX,arccdyvgh.com,REJECT
+HOST-SUFFIX,archivedetpartitionvi.shop,REJECT
 HOST-SUFFIX,ardance.org,REJECT
 HOST-SUFFIX,are-ter.com,REJECT
 HOST-SUFFIX,area.baomihua.com,REJECT
@@ -2885,6 +2886,7 @@ HOST-SUFFIX,bttbgroup.com,REJECT
 HOST-SUFFIX,bttn.io,REJECT
 HOST-SUFFIX,btttmgxtziztqq.com,REJECT
 HOST-SUFFIX,bu520.com,REJECT
+HOST-SUFFIX,bubblyrabbit.pro,REJECT
 HOST-SUFFIX,budgetedbauer.com,REJECT
 HOST-SUFFIX,buffalogoesout.com,REJECT
 HOST-SUFFIX,bufferapp.com,REJECT
@@ -8762,6 +8764,7 @@ HOST-SUFFIX,lvnsxvdrwyv.com,REJECT
 HOST-SUFFIX,lvodomi.info,REJECT
 HOST-SUFFIX,lvoojxblukb.com,REJECT
 HOST-SUFFIX,lvrvufurxhgp.com,REJECT
+HOST-SUFFIX,lvscpsmrt.com,REJECT
 HOST-SUFFIX,lvvfcuzzdor.com,REJECT
 HOST-SUFFIX,lvvycndnspeuwo.com,REJECT
 HOST-SUFFIX,lwfvrhlqzjseyu.com,REJECT
@@ -9581,6 +9584,7 @@ HOST-SUFFIX,mobsterbird.info,REJECT
 HOST-SUFFIX,mobuppsrtb.com,REJECT
 HOST-SUFFIX,mobvista.com,REJECT
 HOST-SUFFIX,mobwsa.ximalaya.com,REJECT
+HOST-SUFFIX,modalbiclusterly.cyou,REJECT
 HOST-SUFFIX,modusygunaciro.com,REJECT
 HOST-SUFFIX,moengagewebsdk.imgix.net,REJECT
 HOST-SUFFIX,mofzedjmlhds.com,REJECT
@@ -12935,6 +12939,7 @@ HOST-SUFFIX,smart2.allocine.fr,REJECT
 HOST-SUFFIX,smartadserver.com,REJECT
 HOST-SUFFIX,smartdevicemedia.com,REJECT
 HOST-SUFFIX,smarterlifefinance.com,REJECT
+HOST-SUFFIX,smartfloralab.com,REJECT
 HOST-SUFFIX,smarttargetting.co.uk,REJECT
 HOST-SUFFIX,smartwebads.com,REJECT
 HOST-SUFFIX,smartytouch.co,REJECT
@@ -14723,6 +14728,7 @@ HOST-SUFFIX,veejooty.com,REJECT
 HOST-SUFFIX,veethour.com,REJECT
 HOST-SUFFIX,vekuridufq.com,REJECT
 HOST-SUFFIX,velmedia.net,REJECT
+HOST-SUFFIX,velvetloom.net,REJECT
 HOST-SUFFIX,velvetrill.xyz,REJECT
 HOST-SUFFIX,vemba.com,REJECT
 HOST-SUFFIX,vemrhavwgchp.com,REJECT
