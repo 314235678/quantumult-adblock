@@ -1,6 +1,6 @@
 # NAME: Apple-Ads-Block (Quantumult X)
 # DESC: 苹果手机去广告/反追踪规则（覆盖 Apple/Google/Meta/X/TikTok-抖音/微信-腾讯/百度/阿里 + 通用广告与追踪 SDK），支持订阅自动更新。
-# COUNT: 17313 (HOST-SUFFIX 17170 / HOST-KEYWORD 143)
+# COUNT: 17320 (HOST-SUFFIX 17177 / HOST-KEYWORD 143)
 # ALLOW: 功能豁免 53 个域名（见 allowlist.txt），这些域名不会出现在本清单里
 # UPDATE: 由 build.py 生成，建议配合 Quantumult X update-interval 或 GitHub Actions 定时重建
 
@@ -1163,6 +1163,7 @@ HOST-SUFFIX,aden.baidu.com,REJECT
 HOST-SUFFIX,adenabler.com,REJECT
 HOST-SUFFIX,adeq.hiidc.com.cn,REJECT
 HOST-SUFFIX,adexchange.io,REJECT
+HOST-SUFFIX,adexchangeclear.com,REJECT
 HOST-SUFFIX,adexpo.tencentmusic.com,REJECT
 HOST-SUFFIX,adezrvjcbyu.com,REJECT
 HOST-SUFFIX,adfclick1.com,REJECT
@@ -1212,6 +1213,7 @@ HOST-SUFFIX,admamba.com,REJECT
 HOST-SUFFIX,admartzone.com,REJECT
 HOST-SUFFIX,admaya.in,REJECT
 HOST-SUFFIX,admaza.in,REJECT
+HOST-SUFFIX,admediacore.com,REJECT
 HOST-SUFFIX,admeerkat.com,REJECT
 HOST-SUFFIX,admessage.support,REJECT
 HOST-SUFFIX,admeta.com,REJECT
@@ -2781,6 +2783,7 @@ HOST-SUFFIX,bojegoju.top,REJECT
 HOST-SUFFIX,bolizirs.com,REJECT
 HOST-SUFFIX,boma686.com,REJECT
 HOST-SUFFIX,bonugmdpqyvjc.com,REJECT
+HOST-SUFFIX,bony-teaching.com,REJECT
 HOST-SUFFIX,bonzuna.com,REJECT
 HOST-SUFFIX,boodlewrite.com,REJECT
 HOST-SUFFIX,book9.net,REJECT
@@ -2848,6 +2851,7 @@ HOST-SUFFIX,brqvld0p.com,REJECT
 HOST-SUFFIX,brrqeprqsrvrt.com,REJECT
 HOST-SUFFIX,bruceleadx3.com,REJECT
 HOST-SUFFIX,bruceleadx4.com,REJECT
+HOST-SUFFIX,bruisedpollution.com,REJECT
 HOST-SUFFIX,brunettemattersrefused.com,REJECT
 HOST-SUFFIX,bryvvdtek.com,REJECT
 HOST-SUFFIX,bs-geo.dvgtm.akadns.net,REJECT
@@ -10132,6 +10136,7 @@ HOST-SUFFIX,nolpjfsu.com,REJECT
 HOST-SUFFIX,nompakru.click,REJECT
 HOST-SUFFIX,nonpaly.ru,REJECT
 HOST-SUFFIX,noobgirls.com,REJECT
+HOST-SUFFIX,noobstriker.com,REJECT
 HOST-SUFFIX,noosaphy.net,REJECT
 HOST-SUFFIX,nord-raum.com,REJECT
 HOST-SUFFIX,nordiccountry.cz,REJECT
@@ -12138,6 +12143,7 @@ HOST-SUFFIX,rigybdgiubwqg.com,REJECT
 HOST-SUFFIX,rimezvsto.com,REJECT
 HOST-SUFFIX,riozwajocltca.com,REJECT
 HOST-SUFFIX,ripost.services,REJECT
+HOST-SUFFIX,riskaudioblinked.com,REJECT
 HOST-SUFFIX,ristintriestenforth.info,REJECT
 HOST-SUFFIX,ritchelu.com,REJECT
 HOST-SUFFIX,ritogaga.com,REJECT
@@ -14068,6 +14074,7 @@ HOST-SUFFIX,truemine.org,REJECT
 HOST-SUFFIX,truex.com,REJECT
 HOST-SUFFIX,trustarc.com,REJECT
 HOST-SUFFIX,trustkiwi.com,REJECT
+HOST-SUFFIX,truthful-game.com,REJECT
 HOST-SUFFIX,trwbkkxk.com,REJECT
 HOST-SUFFIX,trys5.com,REJECT
 HOST-SUFFIX,ts.youzu.com,REJECT
