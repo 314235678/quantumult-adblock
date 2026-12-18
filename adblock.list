@@ -1,6 +1,6 @@
 # NAME: Apple-Ads-Block (Quantumult X)
 # DESC: 苹果手机去广告/反追踪规则（覆盖 Apple/Google/Meta/X/TikTok-抖音/微信-腾讯/百度/阿里 + 通用广告与追踪 SDK），支持订阅自动更新。
-# COUNT: 17320 (HOST-SUFFIX 17177 / HOST-KEYWORD 143)
+# COUNT: 17326 (HOST-SUFFIX 17183 / HOST-KEYWORD 143)
 # ALLOW: 功能豁免 53 个域名（见 allowlist.txt），这些域名不会出现在本清单里
 # UPDATE: 由 build.py 生成，建议配合 Quantumult X update-interval 或 GitHub Actions 定时重建
 
@@ -984,6 +984,7 @@ HOST-SUFFIX,abctrack.bid,REJECT
 HOST-SUFFIX,abcu2lk.fun,REJECT
 HOST-SUFFIX,abdalminhag.com,REJECT
 HOST-SUFFIX,abfcfxfkzmiqht.com,REJECT
+HOST-SUFFIX,abimagecdn.com,REJECT
 HOST-SUFFIX,abjectionfreedpaying.com,REJECT
 HOST-SUFFIX,abjusouft.com,REJECT
 HOST-SUFFIX,ablehed.pro,REJECT
@@ -1761,6 +1762,7 @@ HOST-SUFFIX,amateurpayouts.com,REJECT
 HOST-SUFFIX,amazingfork.com,REJECT
 HOST-SUFFIX,amazingvacationhotels.com,REJECT
 HOST-SUFFIX,amazon-adsystem.com,REJECT
+HOST-SUFFIX,ambersequence.com,REJECT
 HOST-SUFFIX,ambienetics.com,REJECT
 HOST-SUFFIX,ambulanciaslazaro.com,REJECT
 HOST-SUFFIX,amcpusvcit.com,REJECT
@@ -2566,6 +2568,7 @@ HOST-SUFFIX,behybmunweid.com,REJECT
 HOST-SUFFIX,beineiros.xyz,REJECT
 HOST-SUFFIX,beixisys.com,REJECT
 HOST-SUFFIX,bejotlmrijxvor.com,REJECT
+HOST-SUFFIX,belatedexternal.com,REJECT
 HOST-SUFFIX,beldiplomcom.75.com1.ru,REJECT
 HOST-SUFFIX,bellnewyork.org,REJECT
 HOST-SUFFIX,belmonhezamil.pro,REJECT
@@ -4176,6 +4179,7 @@ HOST-SUFFIX,d6e9d7d57085c0.com,REJECT
 HOST-SUFFIX,d6jkenny8w8yo.cloudfront.net,REJECT
 HOST-SUFFIX,d6s3mov.cn,REJECT
 HOST-SUFFIX,d7e10fa2099.com,REJECT
+HOST-SUFFIX,d7oc8z3lu6svo.cloudfront.net,REJECT
 HOST-SUFFIX,d7s3muv.cn,REJECT
 HOST-SUFFIX,d8b440faa110b.com,REJECT
 HOST-SUFFIX,d8rk54i4mohrb.cloudfront.net,REJECT
@@ -11132,6 +11136,7 @@ HOST-SUFFIX,plqakqvku.com,REJECT
 HOST-SUFFIX,plsdrct2.me,REJECT
 HOST-SUFFIX,plugin.2easydroid.com,REJECT
 HOST-SUFFIX,plugin.me2day.net,REJECT
+HOST-SUFFIX,plump-plastic.com,REJECT
 HOST-SUFFIX,plusfind.net,REJECT
 HOST-SUFFIX,plusone.google.com,REJECT
 HOST-SUFFIX,plwvwvhudkuv.com,REJECT
@@ -14390,6 +14395,7 @@ HOST-SUFFIX,undedcontried.info,REJECT
 HOST-SUFFIX,undefined.it,REJECT
 HOST-SUFFIX,undoxiraqm.com,REJECT
 HOST-SUFFIX,unexqnotmzyf.com,REJECT
+HOST-SUFFIX,unfolded-uncle.com,REJECT
 HOST-SUFFIX,unfoldedtrade.com,REJECT
 HOST-SUFFIX,ungstlateriag.club,REJECT
 HOST-SUFFIX,unhardward.com,REJECT
