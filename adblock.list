@@ -1,6 +1,6 @@
 # NAME: Apple-Ads-Block (Quantumult X)
 # DESC: 苹果手机去广告/反追踪规则（覆盖 Apple/Google/Meta/X/TikTok-抖音/微信-腾讯/百度/阿里 + 通用广告与追踪 SDK），支持订阅自动更新。
-# COUNT: 17326 (HOST-SUFFIX 17183 / HOST-KEYWORD 143)
+# COUNT: 17328 (HOST-SUFFIX 17185 / HOST-KEYWORD 143)
 # ALLOW: 功能豁免 53 个域名（见 allowlist.txt），这些域名不会出现在本清单里
 # UPDATE: 由 build.py 生成，建议配合 Quantumult X update-interval 或 GitHub Actions 定时重建
 
@@ -10805,6 +10805,7 @@ HOST-SUFFIX,padskiz.com,REJECT
 HOST-SUFFIX,padsokz.com,REJECT
 HOST-SUFFIX,padspmz.com,REJECT
 HOST-SUFFIX,paegcsvchsdlbj.com,REJECT
+HOST-SUFFIX,pagazqoxgn.de,REJECT
 HOST-SUFFIX,page.santc.cn,REJECT
 HOST-SUFFIX,pagead2.googlesyndication.com,REJECT
 HOST-SUFFIX,pagerage.com,REJECT
@@ -12309,6 +12310,7 @@ HOST-SUFFIX,rubiconproject.com-v1.edgekey.net,REJECT
 HOST-SUFFIX,rubiconproject.com.edgekey.net,REJECT
 HOST-SUFFIX,rubiconproject.net.akadns.net,REJECT
 HOST-SUFFIX,rubiks.ca,REJECT
+HOST-SUFFIX,rude-movie.com,REJECT
 HOST-SUFFIX,rudimentarytheoreticalrome.com,REJECT
 HOST-SUFFIX,rue1mi4.bid,REJECT
 HOST-SUFFIX,rueaukrim.club,REJECT
