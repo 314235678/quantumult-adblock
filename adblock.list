@@ -1,6 +1,6 @@
 # NAME: Apple-Ads-Block (Quantumult X)
 # DESC: 苹果手机去广告/反追踪规则（覆盖 Apple/Google/Meta/X/TikTok-抖音/微信-腾讯/百度/阿里 + 通用广告与追踪 SDK），支持订阅自动更新。
-# COUNT: 17331 (HOST-SUFFIX 17188 / HOST-KEYWORD 143)
+# COUNT: 17336 (HOST-SUFFIX 17193 / HOST-KEYWORD 143)
 # ALLOW: 功能豁免 53 个域名（见 allowlist.txt），这些域名不会出现在本清单里
 # UPDATE: 由 build.py 生成，建议配合 Quantumult X update-interval 或 GitHub Actions 定时重建
 
@@ -1198,6 +1198,7 @@ HOST-SUFFIX,adlanding.admarketplace.net.akadns.net,REJECT
 HOST-SUFFIX,adlandpro.com,REJECT
 HOST-SUFFIX,adlaunch.qingting.fm,REJECT
 HOST-SUFFIX,adlaunch.qtfm.cn,REJECT
+HOST-SUFFIX,adlbnbntyyvvti.com,REJECT
 HOST-SUFFIX,adlic.us-west-2.elasticbeanstalk.com,REJECT
 HOST-SUFFIX,adlipacbrakmjp.com,REJECT
 HOST-SUFFIX,adlock.in,REJECT
@@ -6321,6 +6322,7 @@ HOST-SUFFIX,gplayer.kmpmedia.net,REJECT
 HOST-SUFFIX,gplusapi.appspot.com,REJECT
 HOST-SUFFIX,gpursultspinessi.info,REJECT
 HOST-SUFFIX,gpuulhuupfinoq.com,REJECT
+HOST-SUFFIX,gpwcfnpuhfx.com,REJECT
 HOST-SUFFIX,gpxsfsxsfm.com,REJECT
 HOST-SUFFIX,gpxtxzzxoph.com,REJECT
 HOST-SUFFIX,gqecfgovxbj.com,REJECT
@@ -8017,6 +8019,7 @@ HOST-SUFFIX,kdly.net,REJECT
 HOST-SUFFIX,kdmuqtxadtl.com,REJECT
 HOST-SUFFIX,kdpqydaxbxztnh.com,REJECT
 HOST-SUFFIX,keeicgjfnjws.com,REJECT
+HOST-SUFFIX,kelpgrid.com,REJECT
 HOST-SUFFIX,kelxznqntfk.com,REJECT
 HOST-SUFFIX,kemdckufiw.com,REJECT
 HOST-SUFFIX,kerg.net,REJECT
@@ -8775,6 +8778,7 @@ HOST-SUFFIX,lvodomi.info,REJECT
 HOST-SUFFIX,lvoojxblukb.com,REJECT
 HOST-SUFFIX,lvrvufurxhgp.com,REJECT
 HOST-SUFFIX,lvscpsmrt.com,REJECT
+HOST-SUFFIX,lvsptrack.com,REJECT
 HOST-SUFFIX,lvvfcuzzdor.com,REJECT
 HOST-SUFFIX,lvvycndnspeuwo.com,REJECT
 HOST-SUFFIX,lwfvrhlqzjseyu.com,REJECT
@@ -10341,6 +10345,7 @@ HOST-SUFFIX,obthqxbm.com,REJECT
 HOST-SUFFIX,obufquwiwy.com,REJECT
 HOST-SUFFIX,obuuyneuhfwf.com,REJECT
 HOST-SUFFIX,obvbubmzdvom.com,REJECT
+HOST-SUFFIX,obviouswait.com,REJECT
 HOST-SUFFIX,obxwnnheaixf.com,REJECT
 HOST-SUFFIX,obyxqjgwg.com,REJECT
 HOST-SUFFIX,obzatop.info,REJECT
