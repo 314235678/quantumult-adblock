@@ -396,15 +396,15 @@ URL | types=HOST,HOST-KEYWORD
 
 `axtyet/Luminous` 于 2026-12-26 重构目录，所有上游镜像从 `<作者>/<原路径>` 搬到
 `upstream/<作者>/<原路径>` —— 于是 `script_fixes.txt` 里 2026-10 写死的
-`axtyet/Luminous/main/RuCu6/...` 全部 404（45 条规则）；同时 `Keywos/rule` 仓库整个消失，
-网易云 `wyres.js` 也 404（7 条）。合计 52 条规则报错。
+`axtyet/Luminous/main/RuCu6/...` 全部 404（45 条规则）。另外 `Keywos/rule` 仓库整个消失，
+网易云 `wyres.js` 也曾 404；核查时 fmz200 上游已把这 7 条规则清掉，但旧镜像映射仍保留作兜底。
 
 **修复**（`script_fixes.txt`）：
 
 | 失效前缀 | 新前缀 | 影响 |
 |---|---|---|
 | `RuCu6/QuanX/main/` | `axtyet/Luminous/main/upstream/RuCu6/` | 45 条（另加一条兜底：旧的 `axtyet/Luminous/main/RuCu6/` 也搬到 `upstream/` 下） |
-| `Keywos/rule/main/script/wy/` | `axtyet/Luminous/main/upstream/Keywos/script/wy/` | 7 条（网易云音乐） |
+| `Keywos/rule/main/script/wy/` | `axtyet/Luminous/main/upstream/Keywos/script/wy/` | 兜底映射（当前上游已无引用；Luminous 的 Keywos 镜像实测可用） |
 
 > 教训：镜像地址不是"一劳永逸"，上游镜像站也会重构目录；`check_scripts.py` 建议在每次改完规则后本地跑一遍。
 
@@ -470,7 +470,7 @@ App 认为"本次没有开屏"直接跳过；与 Loon Lab 2026-10 插件（PinDu
 | 2026-10 | fmz200 的喜马拉雅脚本移入 `Scripts/xmly/` | 5 条 | 改路径 |
 | 2026-10 | `jizhi0520` 账号注销，无任何镜像 | 1 条 | DROP |
 | **2026-12-27** | **`axtyet/Luminous` 重构目录，镜像统一搬到 `upstream/<作者>/`**，旧镜像地址全部 404 | **45 条**（爱奇艺/优酷/芒果/知乎/酷我/粉笔/IT之家/微博/淘宝） | 改指向 `axtyet/Luminous/main/upstream/RuCu6/`，并加旧 axtyet 前缀兜底 |
-| **2026-12-27** | **`Keywos/rule` 仓库已不存在**，网易云 `wyres.js` 404 | **7 条**（网易云评论/首页/发现/歌单接口） | 指向 `axtyet/Luminous` 停更镜像 `upstream/Keywos/script/wy/`（实测可用） |
+| **2026-12-27** | **`Keywos/rule` 仓库已不存在**，网易云 `wyres.js` 404 | 上游 fmz200 已自行清理这 7 条 | 保留指向 `axtyet/Luminous` 停更镜像 `upstream/Keywos/script/wy/` 的兜底映射（实测可用） |
 
 **以后怎么自查**：本地跑
 
