@@ -406,6 +406,11 @@ URL | types=HOST,HOST-KEYWORD
 | `RuCu6/QuanX/main/` | `axtyet/Luminous/main/upstream/RuCu6/` | 45 条（另加一条兜底：旧的 `axtyet/Luminous/main/RuCu6/` 也搬到 `upstream/` 下） |
 | `Keywos/rule/main/script/wy/` | `axtyet/Luminous/main/upstream/Keywos/script/wy/` | 兜底映射（当前上游已无引用；Luminous 的 Keywos 镜像实测可用） |
 
+> 补充（2026-12-27 01:45）：修复推送后 GitHub raw 已是新地址，但手机端仍显示「44 个问题」——
+> 因为订阅走的是 `cdn.jsdelivr.net/gh/...@main/rewrite.list`，jsDelivr 对 `@main` 默认缓存 12 小时，
+> 还在吐旧清单。已手动 `purge.jsdelivr.net` 并给 CI 加了「Purge jsDelivr cache」步骤（每次重建后自动刷新），
+> 后续推送无需再等缓存过期。
+
 > 教训：镜像地址不是"一劳永逸"，上游镜像站也会重构目录；`check_scripts.py` 建议在每次改完规则后本地跑一遍。
 
 ### 拼多多开屏回归：`reject` 断连反而触发缓存兜底
