@@ -407,9 +407,12 @@ URL | types=HOST,HOST-KEYWORD
 | `Keywos/rule/main/script/wy/` | `axtyet/Luminous/main/upstream/Keywos/script/wy/` | 兜底映射（当前上游已无引用；Luminous 的 Keywos 镜像实测可用） |
 
 > 补充（2026-12-27 01:45）：修复推送后 GitHub raw 已是新地址，但手机端仍显示「44 个问题」——
-> 因为订阅走的是 `cdn.jsdelivr.net/gh/...@main/rewrite.list`，jsDelivr 对 `@main` 默认缓存 12 小时，
-> 还在吐旧清单。已手动 `purge.jsdelivr.net` 并给 CI 加了「Purge jsDelivr cache」步骤（每次重建后自动刷新），
-> 后续推送无需再等缓存过期。
+> 因为订阅走的是 `cdn.jsdelivr.net/gh/...@main/rewrite.list`，而且报 44 条的正是 `@main` 分支缓存：
+> 实测 `purge.jsdelivr.net`（含文件级/仓库级）只清文件缓存，**清不掉 `@main` → 提交 的解析缓存**，
+> 该缓存最长 12 小时（旧版清单里正好 44 处旧 axtyet 路径，所以问题数精确对上）。
+> CI 里仍保留「Purge jsDelivr cache」步骤（对文件缓存有用），但**要立刻生效只能换链接**：
+> `raw.githubusercontent.com`、`ghproxy.net` / `gh-proxy.com` 前置镜像（实测 1s 内拿到新版），
+> 或临时用固定 commit 的 `https://cdn.jsdelivr.net/gh/314235678/quantumult-adblock@9fabe5f/rewrite.list`。
 
 > 教训：镜像地址不是"一劳永逸"，上游镜像站也会重构目录；`check_scripts.py` 建议在每次改完规则后本地跑一遍。
 
