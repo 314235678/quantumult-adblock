@@ -26,9 +26,10 @@
 | `sources.txt` | ① 的上游合并源（AdGuard 基础清单 + blackmatrix7 广告规则 + Apple 专用清单；217heidai 因格式不匹配已于 2026-11 停用，原因见第十一节之二） |
 | `rewrite_sources.txt` | ② 的上游合并源（墨鱼 + 黑名单7 + deezertidal + Moli-X + chxm1023 + fmz200 + app2smile 等 30 个） |
 | `wechat_rewrite.conf` | **③ 微信生态专用层**（本地固化，优先级最高）：公众号文章去广告 + 50 余条小程序去广告 |
+| `splash_rewrite.conf` | **③.5 开屏广告专项层**（本地固化，优先级最高）：拼多多开屏改 `reject-dict` + 抖音开屏 MitM 主机与精确路径规则（2026-12-27 新增） |
 | `script_fixes.txt` | **④ 失效脚本地址修复表**：上游脚本被删/换目录时，重定向到可用镜像或丢弃，直接消灭 QX 的「N 个问题存在于子资源」 |
-| `build.py` | 把 custom.txt + sources.txt / rewrite_sources.txt / wechat_rewrite.conf 合并、去重、冲突裁决、应用豁免与脚本修复，生成 4 个产物。支持 `--offline`（无外网时基于现有产物重新规范化） |
-| `verify.py` | **构建产物校验**：数量下限、语法合法性、私有 IP 段、过宽关键词、规则冲突、HTML 污染、订阅域名自洽性、**功能豁免泄漏、关键词写成整域、MitM 域名上限** |
+| `build.py` | 把 custom.txt + sources.txt / rewrite_sources.txt / wechat_rewrite.conf / splash_rewrite.conf 合并、去重、冲突裁决、应用豁免与脚本修复，生成 4 个产物。支持 `--offline`（无外网时基于现有产物重新规范化） |
+| `verify.py` | **构建产物校验**：数量下限、语法合法性、私有 IP 段、过宽关键词、规则冲突、HTML 污染、订阅域名自洽性、**功能豁免泄漏、关键词写成整域、MitM 域名上限、开屏专项回归** |
 | `check_scripts.py` | **脚本存活检查**：逐个请求重写脚本，找出 404 并统计牵连多少条规则 |
 | `.github/workflows/update.yml` | 定时 + 规则源变更时自动重建并校验，通过后提交回仓库 |
 | `quantumult-snippet.conf` | 直接贴进 Quantumult X 配置文件的订阅片段（仅两条链接） |
@@ -108,6 +109,15 @@ python3 build.py && python3 verify.py
 
 网络层（域名拒绝）+ 墨鱼复写（MITM）已经能覆盖绝大多数场景，但仍有硬限制：
 
+- **京东开屏广告**：**主动放弃，不是漏写**。2026-11 事故后 `allowlist.txt` 把 `jd.com`
+  整域完全豁免（域名层 + MitM 都不碰）：京东对 `api.m.jd.com` 等接口做了证书固定，
+  一做 MitM 京东 App 就直接"没网"；而开屏接口恰恰就在 `api.m.jd.com` 上，
+  域名层又无法只拦开屏。想恢复京东开屏必须把 `jd.com` 移出 allowlist，
+  代价是京东 App 可能直接白屏/没网 —— **不建议**，详见第十节。
+- **拼多多 / 抖音开屏广告**：**可拦截（2026-12 新增 `splash_rewrite.conf`）**。
+  拼多多是把开屏接口从裸 `reject` 改成 `reject-dict`；抖音是补上 5 个从没进过
+  MitM 的接口主机 + 包内提取的精确 splash 路径。抖音规则属于"包内静态路径 + 预防性覆盖"，
+  若出现加载异常，停用 `splash_rewrite.conf` 对应段即可恢复。
 - **抖音 / TikTok 信息流广告**：目前**没有可靠的规则**能清掉（墨鱼也没有抖音专用规则）。
   原因是抖音的信息流广告与正常视频走**同一接口、且启用了证书锁定**，无法区分也无法拦截，
   强行拦会刷不出内容。只能靠 App 内"减少个性化推荐"等开关缓解。
@@ -377,6 +387,65 @@ URL | types=HOST,HOST-KEYWORD
 
 ---
 
+## 十一之三、2026-12-27：脚本 404 复发 + 拼多多/抖音开屏回归
+
+**现象一**：QX 资源页再次出现一批 `Status code 404 / 需要更新`（爱奇艺、优酷、芒果、知乎、酷我、粉笔、IT之家、微博、淘宝）。
+**现象二**：最近拼多多、抖音重新出现开屏广告（京东见下方说明）。
+
+### 404 的根因：镜像仓库又搬了一次家
+
+`axtyet/Luminous` 于 2026-12-26 重构目录，所有上游镜像从 `<作者>/<原路径>` 搬到
+`upstream/<作者>/<原路径>` —— 于是 `script_fixes.txt` 里 2026-10 写死的
+`axtyet/Luminous/main/RuCu6/...` 全部 404（45 条规则）；同时 `Keywos/rule` 仓库整个消失，
+网易云 `wyres.js` 也 404（7 条）。合计 52 条规则报错。
+
+**修复**（`script_fixes.txt`）：
+
+| 失效前缀 | 新前缀 | 影响 |
+|---|---|---|
+| `RuCu6/QuanX/main/` | `axtyet/Luminous/main/upstream/RuCu6/` | 45 条（另加一条兜底：旧的 `axtyet/Luminous/main/RuCu6/` 也搬到 `upstream/` 下） |
+| `Keywos/rule/main/script/wy/` | `axtyet/Luminous/main/upstream/Keywos/script/wy/` | 7 条（网易云音乐） |
+
+> 教训：镜像地址不是"一劳永逸"，上游镜像站也会重构目录；`check_scripts.py` 建议在每次改完规则后本地跑一遍。
+
+### 拼多多开屏回归：`reject` 断连反而触发缓存兜底
+
+上游唯一一条开屏规则是 `api.pinduoduo.com/api/cappuccino/splash url reject`（裸 reject = 直接断连）。
+拼多多遇到断连会判定为网络异常 → 重试 → 回退到**本地已缓存的开屏素材**，所以规则命中、广告仍在。
+
+**修复**：`splash_rewrite.conf` 把该路径改成 `url reject-dict`（返回 HTTP 200 + `{}`），
+App 认为"本次没有开屏"直接跳过；与 Loon Lab 2026-10 插件（PinDuoDuo）写法一致。
+
+### 抖音开屏回归：MitM 根本没覆盖到那几个接口
+
+不是缺规则，而是重写层的 `hostname` 里从来没有
+`api.amemv.com` / `api3-core-c.amemv.com` / `api3-normal-c.amemv.com` / `ad.zijieapi.com`
+（权威清单里只有裸 `amemv.com`，QX 不覆盖子域）；上游 Moli-X 还写过 `-aweme.snssdk.com`
+把 `aweme.snssdk.com` 排除出 MitM。规则写对了也解不开密。
+
+**修复**：
+
+1. `splash_rewrite.conf` 声明 5 个**具体**主机（不用 `*.amemv.com` 通配，尽量缩小 MitM 面）；
+   `build.py` 新增 `HOSTNAME_UNEXCLUDE`，合并时会去掉上游的 `-aweme.snssdk.com` 排除项；
+2. 规则采用抖音 iOS 30.3.0 包内提取的开屏库存/预加载精确路径
+   （`/api/ad/v1/splash/stock`、`/api/ad/v16/splash/preload`、`/api/ad/splash/stock/realtime/v14|v15`、
+   `/api/ad/splash/aweme/v15`）与 `ad.zijieapi.com` 广告位接口，统一 `reject-dict`；
+3. `verify.py` 增加开屏专项回归：拼多多首条必须是 `reject-dict`、抖音 5 个主机齐全、
+   不得残留 `-aweme.snssdk.com`、必须存在抖音 splash 规则。
+
+> ⚠️ 抖音这组属于"包内静态路径 + 预防性覆盖"，未逐条真机抓包；若更新后抖音加载异常/白屏，
+> 先停用重写层或 `splash_rewrite.conf` 对应段即可恢复，不影响其他 App。
+> 另外 MitM 上限 1200 个已满，这 5 个主机因本地层排在最前而优先保留，代价是上游末尾 5 个不重要的域名被挤掉。
+
+### 京东开屏：不新增规则，原因如下
+
+`allowlist.txt` 已把 `jd.com` 整域**完全豁免**（2026-11 事故：MitM `api.m.jd.com` 触发京东证书固定，App 直接没网）。
+京东开屏接口 `api.m.jd.com/client.action?functionId=start` 与业务同域，任何针对它的重写规则
+都会被 `build.py` 按豁免规则丢弃；要恢复只能把 `jd.com` 移出 allowlist，代价是京东 App 可能再次"没网"。
+**结论：保持豁免，京东开屏广告目前无法在不影响 App 的前提下拦截。**
+
+---
+
 ## 十二、QX 提示「N 个问题存在于子资源」怎么办
 
 这个提示跟规则语法无关，**指的是重写规则引用的脚本下载不回来**。点进资源详情能看到每条都标注
@@ -392,14 +461,16 @@ URL | types=HOST,HOST-KEYWORD
 旧地址或前缀 | DROP               -> 丢弃引用它的整条规则
 ```
 
-已记录的案例（2026-10）：
+已记录的案例：
 
-| 失效原因 | 影响 | 处理 |
-|---|---|---|
-| `RuCu6/QuanX` 整个仓库被作者删除（用户还在，但该仓库已无） | 45 条规则（爱奇艺/知乎/酷我/京东/粉笔/IT之家/微博） | 整体重定向到 `axtyet/Luminous` 的 `RuCu6/Scripts` 镜像 |
-| blackmatrix7 的什么值得买脚本移入 `script/archive/` | 8 条 | 改路径 |
-| fmz200 的喜马拉雅脚本移入 `Scripts/xmly/` | 5 条 | 改路径 |
-| `jizhi0520` 账号注销，脚本无任何镜像 | 1 条 | DROP |
+| 时间 | 失效原因 | 影响 | 处理 |
+|---|---|---|---|
+| 2026-10 | `RuCu6/QuanX` 整个仓库被作者删除 | 45 条（爱奇艺/知乎/酷我/粉笔/IT之家/微博等） | 重定向到 `axtyet/Luminous` 镜像 |
+| 2026-10 | blackmatrix7 的什么值得买脚本移入 `script/archive/` | 8 条 | 改路径 |
+| 2026-10 | fmz200 的喜马拉雅脚本移入 `Scripts/xmly/` | 5 条 | 改路径 |
+| 2026-10 | `jizhi0520` 账号注销，无任何镜像 | 1 条 | DROP |
+| **2026-12-27** | **`axtyet/Luminous` 重构目录，镜像统一搬到 `upstream/<作者>/`**，旧镜像地址全部 404 | **45 条**（爱奇艺/优酷/芒果/知乎/酷我/粉笔/IT之家/微博/淘宝） | 改指向 `axtyet/Luminous/main/upstream/RuCu6/`，并加旧 axtyet 前缀兜底 |
+| **2026-12-27** | **`Keywos/rule` 仓库已不存在**，网易云 `wyres.js` 404 | **7 条**（网易云评论/首页/发现/歌单接口） | 指向 `axtyet/Luminous` 停更镜像 `upstream/Keywos/script/wy/`（实测可用） |
 
 **以后怎么自查**：本地跑
 

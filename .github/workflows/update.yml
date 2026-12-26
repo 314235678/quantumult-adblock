@@ -13,6 +13,7 @@ on:
       - "sources.txt"
       - "rewrite_sources.txt"
       - "wechat_rewrite.conf"
+      - "splash_rewrite.conf"
       - "script_fixes.txt"
       - "build.py"
       - "verify.py"

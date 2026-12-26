@@ -418,6 +418,31 @@ if wasted_mitm:
     infos.append(f"{len(wasted_mitm)} 个域名同时被域名层拒绝且配置了 MitM，"
                  f"MitM 对它们无效，可清理: {wasted_mitm[:5]}")
 
+# ---------------- 开屏广告专项回归（2026-12-27 加入）----------------
+# 拼多多：开屏规则排在第一条的必须是 reject-dict；裸 reject 断连会让 App
+#         判定网络异常后重试并回退本地缓存的开屏素材，广告照样出来。
+pdd_splash = [l for l in effective if "cappuccino" in l]
+if not pdd_splash:
+    err("缺少拼多多开屏规则（api.pinduoduo.com/api/cappuccino/splash）")
+elif "reject-dict" not in pdd_splash[0].lower():
+    err(f"拼多多开屏首条规则不是 reject-dict（裸 reject 断连会触发缓存兜底）: {pdd_splash[0][:100]}")
+
+# 抖音：开屏接口主机必须在 MitM 里，且不能被上游 -aweme.snssdk.com 排除项踢掉。
+douyin_need = {"api.amemv.com", "api3-core-c.amemv.com", "api3-normal-c.amemv.com",
+               "aweme.snssdk.com", "ad.zijieapi.com"}
+missing_dy = sorted(douyin_need - mitm_hosts)
+if missing_dy:
+    err(f"抖音开屏所需 MitM 主机缺失（规则写了也不会解密）: {missing_dy}")
+excluded_dy = sorted({
+    h for m in re.finditer(r"^hostname\s*=\s*(.+)$", rtext, re.M | re.I)
+    for h in re.split(r"[,\s]+", m.group(1).strip())
+    if h.lower() in {"-aweme.snssdk.com"}
+})
+if excluded_dy:
+    err(f"上游排除项 {excluded_dy} 未被移除，抖音开屏规则不会生效")
+if not [l for l in effective if "amemv" in l and "splash" in l and "reject-dict" in l]:
+    err("缺少抖音开屏规则（amemv / aweme.snssdk.com 的 splash 精确路径）")
+
 # ---------------- 输出 ----------------
 print("=" * 62)
 print("构建产物校验")

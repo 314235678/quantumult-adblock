@@ -14,9 +14,17 @@
 # ============================================================
 
 # --- 1. RuCu6/QuanX 整个仓库已被作者删除（用户还在，QuanX 仓库没了）---
-# axtyet/Luminous 里保留了完整的 RuCu6/Scripts 镜像，目录结构一致，直接整体重定向。
-# 影响 45 条规则：爱奇艺(cnftp.js)、知乎、酷我、京东(myBlockAds.js)、粉笔、IT之家、微博
-https://raw.githubusercontent.com/RuCu6/QuanX/main/ | https://raw.githubusercontent.com/axtyet/Luminous/main/RuCu6/
+# axtyet/Luminous 里保留了完整的 RuCu6 镜像，目录结构一致。
+# 【2026-12-27 更新】Luminous 于 2026-12-26 重构目录：所有镜像从
+#   <作者>/<原路径>  搬到  upstream/<作者>/<原路径>
+# 旧地址 axtyet/Luminous/main/RuCu6/... 全部 404，导致 45 条规则同时在 QX 里
+# 报「Status code 404 / 需要更新」（爱奇艺、优酷、芒果、知乎、酷我、粉笔、IT之家、微博、淘宝）。
+# 现在直接重定向到新路径，最终形如：
+#   https://raw.githubusercontent.com/axtyet/Luminous/main/upstream/RuCu6/Scripts/cnftp.js
+# 影响 45 条规则
+https://raw.githubusercontent.com/RuCu6/QuanX/main/ | https://raw.githubusercontent.com/axtyet/Luminous/main/upstream/RuCu6/
+# 兜底：若某个上游直接写了旧的 axtyet 镜像前缀，也一并搬到 upstream 下
+https://raw.githubusercontent.com/axtyet/Luminous/main/RuCu6/ | https://raw.githubusercontent.com/axtyet/Luminous/main/upstream/RuCu6/
 
 # --- 2. blackmatrix7 的什么值得买脚本被移入 archive 子目录 ---
 # 影响 8 条规则
@@ -29,3 +37,9 @@ https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/xmly_json.js 
 # --- 4. jizhi0520 账号已注销，脚本无任何镜像 ---
 # 引用它的规则留着也只会报 404，直接丢弃（仅 1 条）
 https://raw.githubusercontent.com/jizhi0520/QX/main/yx.js | DROP
+
+# --- 5. Keywos/rule 仓库已不存在（2026-12 确认 404），网易云去广告脚本失联 ---
+# 影响 7 条规则（网易云音乐 评论/首页/发现/歌单等接口）。
+# axtyet/Luminous 的停更镜像 upstream/Keywos 里仍保留该脚本（2025-02-19 版），
+# 实测可用，改指向镜像路径。
+https://raw.githubusercontent.com/Keywos/rule/main/script/wy/ | https://raw.githubusercontent.com/axtyet/Luminous/main/upstream/Keywos/script/wy/

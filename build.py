@@ -42,6 +42,12 @@ REWRITE_SOURCES_FILE = os.path.join(HERE, "rewrite_sources.txt")
 REWRITE_OUTPUT = os.path.join(HERE, "rewrite.list")
 # 本地固化的重写源（优先级最高，排在最前）：微信生态去广告
 REWRITE_LOCAL_FILE = os.path.join(HERE, "wechat_rewrite.conf")
+SPLASH_LOCAL_FILE = os.path.join(HERE, "splash_rewrite.conf")
+
+# 需要从上游 hostname 排除项（-host）里移除的主机：把它们重新纳入 MitM。
+# 背景：Moli-X 的 ADBlock.conf 写过 `-aweme.snssdk.com`，会把 aweme.snssdk.com
+# 排除出 MitM → 抖音开屏/广告接口的规则即使存在也不会被解密生效。
+HOSTNAME_UNEXCLUDE = {"aweme.snssdk.com"}
 
 # 重写脚本地址修复表：把上游已失效的 script-path 重定向到可用镜像，或丢弃整条规则。
 # 不做这件事的后果：QX 资源页会显示「N 个问题存在于子资源」，每条都标注 Status code 404。
@@ -756,14 +762,17 @@ def build_rewrite():
         else:
             print(f"[离线] 找不到 {REWRITE_OUTPUT}，跳过重写层")
 
-    # ① 本地固化源优先
-    if not OFFLINE and os.path.exists(REWRITE_LOCAL_FILE):
-        with open(REWRITE_LOCAL_FILE, "r", encoding="utf-8") as f:
-            cleaned = sanitize_rewrite(f.read(), "wechat_rewrite.conf")
-        if cleaned:
-            sources.append(
-                ("本地固化 · 微信生态去广告 (wechat_rewrite.conf)", cleaned.splitlines())
-            )
+    # ① 本地固化源优先（微信生态 → 开屏广告专项）
+    if not OFFLINE:
+        for local_path, local_label in (
+            (REWRITE_LOCAL_FILE, "本地固化 · 微信生态去广告 (wechat_rewrite.conf)"),
+            (SPLASH_LOCAL_FILE, "本地固化 · 开屏广告专项 (splash_rewrite.conf)"),
+        ):
+            if os.path.exists(local_path):
+                with open(local_path, "r", encoding="utf-8") as f:
+                    cleaned = sanitize_rewrite(f.read(), os.path.basename(local_path))
+                if cleaned:
+                    sources.append((local_label, cleaned.splitlines()))
 
     # ② 上游各源
     urls = []
@@ -822,6 +831,16 @@ def build_rewrite():
                 # QX 只认逗号，空格分隔的那一行会导致整批域名不进入 MitM、规则静默失效。
                 # 这里统一按「逗号或空白」切开再用逗号重连。
                 hosts = [h for h in re.split(r"[,\s]+", m.group(1).strip()) if h]
+                # 去掉针对关键主机的 MitM 排除项（-host），否则后续规则永远不生效
+                unexcluded = [
+                    h for h in hosts
+                    if h.startswith("-") and h.lstrip("-").lower() in HOSTNAME_UNEXCLUDE
+                ]
+                if unexcluded:
+                    hosts = [h for h in hosts if h not in unexcluded]
+                    print(f"[MitM] {label}: 移除上游排除项 {unexcluded}，纳入 MitM")
+                if not hosts:
+                    continue
                 safe = [h for h in hosts if not _is_subscription_infra(h)]
                 if len(safe) != len(hosts):
                     removed = [h for h in hosts if _is_subscription_infra(h)]
