@@ -61,3 +61,14 @@ jobs:
           else
             echo "No changes."
           fi
+
+      - name: Purge jsDelivr cache
+        # jsDelivr 的 @main 默认缓存 12 小时：不主动 purge 的话，推送后手机端
+        # 仍会拿到旧版清单（表现为「44 个问题存在于子资源」迟迟不消失）。
+        continue-on-error: true
+        run: |
+          for f in adblock.list adblock-lite.list rewrite.list adblock-ip.list; do
+            echo "purge $f"
+            curl -sS --max-time 30 "https://purge.jsdelivr.net/gh/314235678/quantumult-adblock@main/$f" || true
+            echo
+          done
