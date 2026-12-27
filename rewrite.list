@@ -973,7 +973,7 @@ hostname = *.m.taobao.com, *.cibnabg.com, apif.ttassfgz.com, ellq.glasneh.com, *
 #!system = iOS, iPadOS
 #!system_version =
 #!loon_version =
-#!date=2026-12-12 23:23:36
+#!date=2026-12-27 17:03:56
 #!remark=下方的所有规则都标注了对应的hostname，可能存在错误或者遗漏，欢迎反馈。对于无法/可选MITM的hostname都特别做了“如开启可自行添加主机名”提示，如果提示后面没有标注主机名则包含所有主机名，否则只包含提示语后面的主机名。
 #############################################
 # "reject"        策略返回 HTTP 状态码 404,不附带任何额外内容
@@ -4297,7 +4297,7 @@ https://.+\.gamersky.com/v1/statisticAd url reject-dict
 # > Yahoo
 # hostname = m.yap.yahoo.com
 ^https?:\/\/m\.yap\.yahoo\.com\/v\d{2}\/getAds\.do url reject
-# > YouTube
+# > Youtube (Music) Enhance
 # hostname = rr*.googlevideo.com, youtubei.googleapis.com
 # 响应体
 ^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting|get_watch) url script-response-body https://raw.githubusercontent.com/Maasea/sgmodule/refs/heads/master/Script/Youtube/youtube.response.js
@@ -6317,6 +6317,7 @@ https://b.appsimg.com/upload/momin/ url reject
 ^http:\/\/img\.allahall\.com\/img\/59\/6a13a75dfe46ebfdac96bd27ef098885\.jpg url reject
 ^http:\/\/app\.zhoudamozi\.com\/ad\/.+ url reject-200
 # > 雅虎
+# > YouTube
 # ^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|reel\/reel_watch_sequence)\? url script-request-body https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/YouTube/youtube.request.beta.proto.js
 # ^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/(browse|next|player|search|reel\/reel_watch_sequence|guide|account\/get_setting)\? url script-response-body https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/YouTube/youtube.response.beta.proto.js
 # ^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&oad url reject-200
