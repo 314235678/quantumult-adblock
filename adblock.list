@@ -1,6 +1,6 @@
 # NAME: Apple-Ads-Block (Quantumult X)
 # DESC: 苹果手机去广告/反追踪规则（覆盖 Apple/Google/Meta/X/TikTok-抖音/微信-腾讯/百度/阿里 + 通用广告与追踪 SDK），支持订阅自动更新。
-# COUNT: 17336 (HOST-SUFFIX 17193 / HOST-KEYWORD 143)
+# COUNT: 17339 (HOST-SUFFIX 17196 / HOST-KEYWORD 143)
 # ALLOW: 功能豁免 53 个域名（见 allowlist.txt），这些域名不会出现在本清单里
 # UPDATE: 由 build.py 生成，建议配合 Quantumult X update-interval 或 GitHub Actions 定时重建
 
@@ -2670,6 +2670,7 @@ HOST-SUFFIX,bin5y4muil.execute-api.us-east-1.amazonaws.com,REJECT
 HOST-SUFFIX,binaryoptions24h.com,REJECT
 HOST-SUFFIX,binaryoptionsgame.com,REJECT
 HOST-SUFFIX,binchoise.ml,REJECT
+HOST-SUFFIX,bingebang.domains,REJECT
 HOST-SUFFIX,bingo4affiliates.com,REJECT
 HOST-SUFFIX,bingohall.ag,REJECT
 HOST-SUFFIX,biomanos.org,REJECT
@@ -13245,6 +13246,7 @@ HOST-SUFFIX,static.reallatinaexposed.com,REJECT
 HOST-SUFFIX,static.reallesbianexposed.com,REJECT
 HOST-SUFFIX,static.retirementcommunitiesfyi.com,REJECT
 HOST-SUFFIX,static.returngo.ai,REJECT
+HOST-SUFFIX,static.scptp10.com,REJECT
 HOST-SUFFIX,static.scroll.com,REJECT
 HOST-SUFFIX,static.securedtouch.com,REJECT
 HOST-SUFFIX,static.sellbuyshop.cn,REJECT
@@ -13491,6 +13493,7 @@ HOST-SUFFIX,t.pzclw.cn,REJECT
 HOST-SUFFIX,t.sdpaji.com,REJECT
 HOST-SUFFIX,t.srongee.top,REJECT
 HOST-SUFFIX,t.teads.tv.edgekey.net,REJECT
+HOST-SUFFIX,t.vlmai-5.com,REJECT
 HOST-SUFFIX,t.xiumii.top,REJECT
 HOST-SUFFIX,t.xymj.xyz,REJECT
 HOST-SUFFIX,t1.hoopchina.com.cn,REJECT
